@@ -1,0 +1,13 @@
+# Folder library
+node_modules/
+
+# File environment (rahasia)
+.env
+
+# Log error
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# File sistem
+.DS_Store

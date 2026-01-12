@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  db_logistik:
+    image: postgres:15
+    container_name: db_logistik
+    environment:
+      POSTGRES_USER: user_admin
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: logistik_db
+    ports:
+      - "5432:5432"
+
+  auth-service:
+    build: ./auth-service
+    container_name: auth-service
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - DB_URL=postgres://user_admin:${DB_PASSWORD}@db_logistik:5432/logistik_db
+      - JWT_SECRET=${GLOBAL_JWT_SECRET}
+    depends_on:
+      - db_logistik
+
+  logistics-service:
+    build: ./logistics-service
+    container_name: logistics-service
+    ports:
+      - "3002:3002"
+    environment:
+      - PORT=3002
+      - DB_URL=postgres://user_admin:${DB_PASSWORD}@db_logistik:5432/logistik_db
+      - JWT_SECRET=${GLOBAL_JWT_SECRET}
+    depends_on:
+      - db_logistik
